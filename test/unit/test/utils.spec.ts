@@ -357,7 +357,7 @@ describe('objectAttr', () => {
       expect(objectAttr({ code: 'A' }, 'code')).toBe('A')
       expect(objectAttr({ n: { x: 42 } }, 'n.x')).toBe(42)
       expect(objectAttr('hello', 'length')).toBe(5)
-      expect(objectAttr(null, 'foo', 'fallback')).toBe('fallback')
+      expect(objectAttr(null, 'foo')).toBeUndefined()
     } finally {
       globalThis.Object = originalObject
     }
